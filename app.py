@@ -1,28 +1,71 @@
-from flask import Flask, render_template, request, jsonify
+import os
 
-app = Flask(__name__)
+from flask import Flask, render_template, jsonify, request
+
+from backend.database.db import db
+from backend.routes.chat import chat_bp
+from backend.routes.conversations import conversations_bp
+
+
+app = Flask(__name__, instance_relative_config=True)
+
+# Create instance directory
+os.makedirs(app.instance_path, exist_ok=True)
+
+# Database configuration
+database_path = os.path.join(app.instance_path, "konkur.db")
+
+app.config["SQLALCHEMY_DATABASE_URI"] = (
+    "sqlite:///" + database_path.replace("\\", "/")
+)
+
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
+# Initialize database
+db.init_app(app)
+
+# Register routes
+app.register_blueprint(chat_bp)
+app.register_blueprint(conversations_bp)
+
 
 @app.get('/')
 def home():
     return render_template('index.html')
 
-@app.route('/api/health', methods=["GET"])
+@app.route('/signup')
+def signup():
+    if request.method == 'POST':
+        name = request.form.get('name')
+        email = request.form.get('email')
+        password = request.form.get('password')
+        confirm_password = request.form.get('confirm_password')
+
+    return render_template('signup.html')
+
+@app.route("/api/health")
 def health():
     return jsonify({
         "status": "success",
-        "message": "Konkur AI Backend is runnig"
+        "message": "Konkur AI Backend is running"
     })
-# @app.post('/api/chat')
-# def chat():
-#     data = request.get_json(silent=True) or {}
-#     question = (data.get('message') or '').strip()
-#     if not question:
-#         return jsonify({'error': 'متن سؤال خالی است.'}), 400
-#     # فعلاً پاسخ آزمایشی است؛ موتور هوش مصنوعی بعداً به این مسیر متصل می‌شود.
-#     return jsonify({
-#         'answer': 'سؤال دریافت شد! رابط کاربری هنوز به موتور هوش مصنوعی متصل نشده است. در مرحله بعد، موتور Konkur AI را به این بخش وصل می‌کنیم.',
-#         'tip': 'پس از اتصال بک‌اند، پاسخ‌ها بر اساس منابع درسی و روش‌های متناسب با پایه و رشته تولید خواهند شد.'
-#     })
+
+@app.route('/forgot-password', methods=['GET', 'POST'])
+def ffp():
+    if request.method == 'POST':
+        email = request.form.get('email')
+    return render_template('forgotPassword.html')
+
+@app.route('/login')
+def login():
+    return render_template('LoginSignup.html')
+
+
+
+with app.app_context():
+    db.create_all()
 
 if __name__ == '__main__':
     app.run(debug=True)
+
+
