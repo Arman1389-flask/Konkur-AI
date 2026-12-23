@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>Konkur AI | دستیار هوشمند کنکور</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark">
+            <i class="bi bi-mortarboard" style="font-size: 43px"></i>
+          </div>
+          <div>
+            <div class="brand-name text-white">Konkur <span>AI</span></div>
+            <small>همراه هوشمند شما در مسیر کنکور</small>
+          </div>
+          <button
+            class="mobile-close icon-btn"
+            id="close-menu"
+            aria-label="بستن منو"
+          >
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+        <button class="new-chat" id="new-chat">
+          <i class="bi bi-chat-square-text"></i> گفت‌وگوی جدید
+        </button>
+        <nav class="nav-list">
+          <button class="nav-item active" data-page="چت با هوش مصنوعی">
+            <i class="bi bi-chat-square-text"></i><span>چت با هوش مصنوعی</span>
+          </button>
+          <button class="nav-item" data-page="داشبورد">
+            <i class="bi bi-house"></i><span>داشبورد</span>
+          </button>
+          <button class="nav-item" data-page="منابع و کتاب‌ها">
+            <i class="bi bi-book"></i><span>منابع و کتاب‌ها</span>
+          </button>
+          <button class="nav-item" data-page="آزمون‌های شبیه‌ساز">
+            <i class="bi bi-clipboard-check"></i><span>آزمون‌های شبیه‌ساز</span>
+          </button>
+          <button class="nav-item" data-page="تنظیمات">
+            <i class="bi bi-gear"></i><span>تنظیمات</span>
+          </button>
+        </nav>
+        <!-- <div class="motivation">
+          <i class="bi bi-trophy" style="font-size: 32px"></i>
+          <p>با برنامه‌ریزی درست،<br />موفق می‌شید!</p>
+          <i
+            class="bi bi-mortarboard-fill motivation-cap"
+            style="font-size: 55px"
+          ></i>
+        </div> -->
+        <div class="sidebar-bottom">
+          <button class="profile">
+            <span class="profile-avatar"><i class="bi bi-person"></i></span
+            ><span>دانش‌آموز عزیز</span
+            ><i class="bi bi-chevron-down" style="margin-right: auto"></i>
+          </button>
+          <button class="logout">
+            <i class="bi bi-box-arrow-right"></i> خروج
+          </button>
+        </div>
+      </aside>
+      <button class="scrim" id="scrim" aria-label="بستن منو"></button>
+      <main class="main-area">
+        <header class="topbar">
+          <button class="mobile-menu icon-btn" id="open-menu">
+            <i class="bi bi-list"></i>
+          </button>
+          <button
+            class="icon-btn notification"
+            id="notification"
+            title="اعلان‌ها"
+          >
+            <i class="bi bi-bell" style="font-size: 21px"></i
+            ><span class="notification-pop" id="notification-pop" hidden
+              >اعلان جدیدی ندارید</span
+            >
+          </button>
+          <div class="topbar-spacer"></div>
+          <div class="top-pill">
+            <i class="bi bi-mortarboard"></i
+            ><span id="grade-display">پایه یازدهم</span>
+          </div>
+          <div class="top-pill">
+            <i class="bi bi-flask"></i
+            ><span id="track-display">ریاضی تجربی</span>
+          </div>
+        </header>
+        <section class="placeholder-page" id="placeholder-page" hidden>
+          <div class="placeholder-icon">
+            <i class="bi bi-stars" style="font-size: 34px"></i>
+          </div>
+          <h2 id="placeholder-title"></h2>
+          <p>این بخش در مرحله بعدی توسعه Konkur AI آماده می‌شود.</p>
+          <button class="primary-btn" id="back-to-chat">
+            بازگشت به گفت‌وگو
+          </button>
+        </section>
+        <div class="workspace" id="workspace">
+          <section class="chat-column">
+            <div class="welcome-banner">
+              <div class="welcome-art">
+                <div class="bot-face">
+                  <i class="bi bi-mortarboard" style="font-size: 42px"></i
+                  ><span>✦</span>
+                </div>
+                <div class="sparkle s1">✦</div>
+                <div class="sparkle s2">✧</div>
+              </div>
+              <div class="welcome-copy">
+                <h1 class="text-white">سلام! من <span>هوش مصنوعی کنکور</span> هستم</h1>
+                <p>👋 هر سؤالی درباره کنکور، درس‌ها و مباحث آموزشی داری؟</p>
+                <p>
+                  با خیال راحت بپرس، من جواب درست و بر اساس منابع کنکور بهت
+                  می‌دم.
+                </p>
+              </div>
+            </div>
+            <div
+              class="conversation"
+              id="conversation"
+              aria-live="polite"
+            ></div>
+            <div class="composer">
+              <button class="attach-btn" id="attach-button" title="افزودن فایل">
+                <i class="bi bi-paperclip" style="font-size: 22px"></i>
+              </button>
+              <input id="file-input" type="file" accept="image/*,.pdf" hidden />
+              <textarea
+                id="message-input"
+                placeholder="سؤال خود را اینجا بنویسید..."
+                rows="1"
+              ></textarea>
+              <button class="send-btn" id="send-button" title="ارسال سؤال">
+                <i class="bi bi-send" style="font-size: 22px"></i>
+              </button>
+            </div>
+            <div class="composer-hint">
+              Konkur AI ممکن است اشتباه کند؛ پاسخ‌ها را با منابع درسی بررسی
+              کنید.
+            </div>
+          </section>
+          <aside class="info-column">
+            <section class="info-card profile-card">
+              <h3><i class="bi bi-person"></i> مشخصات شما</h3>
+              <div class="info-line">
+                <span>رشته:</span><strong id="track-info">ریاضی تجربی</strong>
+              </div>
+              <div class="info-line">
+                <span>پایه:</span><strong id="grade-info">پایه یازدهم</strong>
+              </div>
+              <button class="edit-btn" id="edit-profile">
+                <i class="bi bi-pencil"></i> ویرایش مشخصات
+              </button>
+            </section>
+            <section class="info-card sources-card">
+              <h3><i class="bi bi-book"></i> منابع معتبر</h3>
+              <div class="source-line">
+                <span>کتاب درسی</span><i class="bi bi-check-circle"></i>
+              </div>
+              <div class="source-line">
+                <span>کتاب تست کنکور</span><i class="bi bi-check-circle"></i>
+              </div>
+              <div class="source-line">
+                <span>آزمون‌های سال‌های گذشته</span
+                ><i class="bi bi-check-circle"></i>
+              </div>
+            </section>
+            <section class="info-card stats-card">
+              <h3><i class="bi bi-bar-chart-line"></i> آمار کلی</h3>
+              <div class="stat-line">
+                <span>تعداد سؤالات امروز</span
+                ><strong id="question-count">2</strong>
+              </div>
+              <div class="stat-line">
+                <span>میانگین پاسخ‌ها</span><strong>—</strong>
+              </div>
+              <div class="stat-line">
+                <span>میزان پیشرفت</span><strong>—</strong>
+              </div>
+              <div class="progress-track"><span></span></div>
+            </section>
+            <!-- <section class="info-card history-card">
+              <h3><i class="bi bi-chat-square-text"></i> گفت‌وگوهای اخیر</h3>
+              <div id="history-list">
+                <button>چرا آلکان‌ها ناقطبی هستند؟</button>
+              </div>
+            </section> -->
+          </aside>
+        </div>
+      </main>
+      <div class="modal-backdrop" id="profile-modal" hidden>
+        <div
+          class="modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-title"
+        >
+          <h2 id="modal-title">ویرایش مشخصات آموزشی</h2>
+          <label
+            >رشته تحصیلی<select id="track-select">
+              <option>ریاضی تجربی</option>
+              <option>ریاضی فیزیک</option>
+              <option>علوم تجربی</option>
+            </select></label
+          >
+          <label
+            >پایه تحصیلی<select id="grade-select">
+              <option>پایه دهم</option>
+              <option selected>پایه یازدهم</option>
+              <option>پایه دوازدهم</option>
+            </select></label
+          >
+          <div class="modal-actions">
+            <button class="cancel-btn" id="cancel-edit">انصراف</button
+            ><button class="primary-btn" id="save-edit">ذخیره تغییرات</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>
