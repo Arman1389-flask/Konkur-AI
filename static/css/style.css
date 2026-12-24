@@ -3,9 +3,9 @@
   src: url("../fonts/Graphik-Arabic-Bold.ttf");
 }
 @font-face {
-    font-family: "sans";
-    src: url("../fonts/IranianSans.ttf");
-  }
+  font-family: "sans";
+  src: url("../fonts/IranianSans.ttf");
+}
 :root {
   font-family: "sans";
   color: #f3f1ff;
@@ -14,7 +14,7 @@
   text-rendering: optimizeLegibility;
 }
 * {
-    font-family: 'sans';
+  font-family: "sans";
   box-sizing: border-box;
 }
 body {
@@ -63,14 +63,14 @@ button {
   filter: drop-shadow(0 0 12px #7047ff66);
 }
 .brand-name {
-    font-family: "Graphic", sans-serif;
+  font-family: "Graphic", sans-serif;
   font-size: 25px;
   font-weight: 800;
   direction: ltr;
   text-align: right;
 }
 .brand-name span {
-    font-family: "Graphic", sans-serif;
+  font-family: "Graphic", sans-serif;
   color: #a77aff;
 }
 .brand small {
@@ -866,7 +866,6 @@ button {
   display: none !important;
 }
 
-
 /* ==========================
    LOGIN PAGE
 ========================== */
@@ -877,8 +876,7 @@ button {
   place-items: center;
   padding: 30px 18px;
   background:
-    radial-gradient(ellipse at 50% 0%, #202052 0%, transparent 55%),
-    #0b1020;
+    radial-gradient(ellipse at 50% 0%, #202052 0%, transparent 55%), #0b1020;
 }
 
 .login-shell {
@@ -1121,4 +1119,109 @@ button {
   .login-brand {
     margin-bottom: 28px;
   }
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.history-item > button:first-child {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
+}
+
+.delete-history-button {
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.history-card {
+  margin: 20px 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.history-card h3 {
+  font-size: 14px;
+  margin-bottom: 12px;
+  color: #fff;
+}
+
+#history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.history-card .history-item {
+  display: flex !important;
+  align-items: center;
+  width: 100%;
+  gap: 5px;
+  min-width: 0;
+}
+
+.history-card .history-title {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 34px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: right;
+}
+
+.history-card .delete-history-button {
+  flex: 0 0 30px !important;
+  width: 30px !important;
+  min-width: 30px !important;
+  max-width: 30px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px !important;
+  line-height: 1;
+}
+
+.history-card .delete-history-button i {
+  font-size: 13px !important;
+}
+.typing-bubble {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.typing-text {
+    opacity: 0.8;
+}
+
+.typing-dots {
+    animation: typing 1.2s infinite;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+@keyframes typing {
+    0%, 20% {
+        opacity: 0.2;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0.2;
+    }
+}
+
+#send-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }

@@ -36,10 +36,8 @@ def chat():
 
         # ساخت گفتگوی جدید
         else:
-            conversation = Conversation(
-                title=message[:50]
-            )
-
+            first_word = message.strip().split()[0]
+            conversation = Conversation(title=first_word)
             db.session.add(conversation)
             db.session.flush()
 

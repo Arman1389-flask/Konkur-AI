@@ -1,9 +1,12 @@
+
 from flask import Blueprint, jsonify
+from backend.database.db import db
 from backend.database.models import Conversation
 
 conversations_bp = Blueprint("conversations", __name__)
 
 
+# دریافت فهرست گفتگوها
 @conversations_bp.route("/api/conversations", methods=["GET"])
 def get_conversations():
 
@@ -21,7 +24,11 @@ def get_conversations():
     ])
 
 
-@conversations_bp.route("/api/conversations/<int:conversation_id>", methods=["GET"])
+# دریافت یک گفتگو به همراه پیام‌ها
+@conversations_bp.route(
+    "/api/conversations/<int:conversation_id>",
+    methods=["GET"]
+)
 def get_conversation(conversation_id):
 
     conversation = Conversation.query.get_or_404(conversation_id)
@@ -40,9 +47,13 @@ def get_conversation(conversation_id):
         ]
     })
 
-@conversations_bp.route("/api/conversations/<int:conversation_id>", methods=["DELETE"])
-def delete_conversations(conversation_id):
-    from backend.database.db import db
+
+# حذف گفتگو
+@conversations_bp.route(
+    "/api/conversations/<int:conversation_id>",
+    methods=["DELETE"]
+)
+def delete_conversation(conversation_id):
 
     conversation = Conversation.query.get_or_404(conversation_id)
 
@@ -51,5 +62,5 @@ def delete_conversations(conversation_id):
 
     return jsonify({
         "status": "success",
-        "message": "گفت و گو حذف شد"
+        "message": "گفتگو با موفقیت حذف شد"
     })
