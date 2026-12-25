@@ -22,6 +22,50 @@
       href="{{ url_for('static', filename='css/style.css') }}"
     />
   </head>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  ></script>
+  <!-- Markdown -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <!-- HTML Sanitizer -->
+  <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+
+  <!-- تنظیمات فرمول‌های ریاضی -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [
+          ["$", "$"],
+          ["\\(", "\\)"],
+        ],
+        displayMath: [
+          ["$$", "$$"],
+          ["\\[", "\\]"],
+        ],
+      },
+      options: {
+        skipHtmlTags: [
+          "script",
+          "noscript",
+          "style",
+          "textarea",
+          "pre",
+          "code",
+        ],
+      },
+      chtml: {
+        scale: 1.05,
+      },
+    };
+  </script>
+
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  ></script>
   <body>
     <div class="app-shell">
       <aside class="sidebar" id="sidebar">
@@ -45,20 +89,19 @@
           <i class="bi bi-chat-square-text"></i> گفت‌وگوی جدید
         </button>
         <nav class="nav-list">
-          <button class="nav-item active" data-page="چت با هوش مصنوعی">
-            <i class="bi bi-chat-square-text"></i><span>چت با هوش مصنوعی</span>
+          <button class="nav-item active" data-page="داشبورد">
+            <i class="bi bi-house"></i>
+            <span>داشبورد</span>
           </button>
-          <button class="nav-item" data-page="داشبورد">
-            <i class="bi bi-house"></i><span>داشبورد</span>
-          </button>
+
           <button class="nav-item" data-page="منابع و کتاب‌ها">
-            <i class="bi bi-book"></i><span>منابع و کتاب‌ها</span>
+            <i class="bi bi-book"></i>
+            <span>منابع و کتاب‌ها</span>
           </button>
+
           <button class="nav-item" data-page="آزمون‌های شبیه‌ساز">
-            <i class="bi bi-clipboard-check"></i><span>آزمون‌های شبیه‌ساز</span>
-          </button>
-          <button class="nav-item" data-page="تنظیمات">
-            <i class="bi bi-gear"></i><span>تنظیمات</span>
+            <i class="bi bi-clipboard-check"></i>
+            <span>آزمون‌های شبیه‌ساز</span>
           </button>
         </nav>
         <section class="history-card">
@@ -128,9 +171,7 @@
                 <div class="sparkle s2">✧</div>
               </div>
               <div class="welcome-copy">
-                <h1 class="text-white">
-                  سلام! من <span>هوش مصنوعی کنکور</span> هستم
-                </h1>
+                <h1 class="text-white">سلام! من <span>آرسا ❤️</span> هستم</h1>
                 <p>👋 هر سؤالی درباره کنکور، درس‌ها و مباحث آموزشی داری؟</p>
                 <p>
                   با خیال راحت بپرس، من جواب درست و بر اساس منابع کنکور بهت

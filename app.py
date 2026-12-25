@@ -12,18 +12,19 @@ from flask import (
 )
 
 from backend.database.db import db
-from backend.database.models import Conversation, Message
+from backend.database.models import Conversation, Message, User
 from backend.routes.chat import chat_bp
 from backend.routes.conversations import conversations_bp
-from backend.database.models import User
 
 
 app = Flask(__name__, instance_relative_config=True)
-app.config["SECRET_KEY"] = "arsa-secret-key-yooooooo"
-# ایجاد پوشه instance
+
+# ساخت پوشه دیتابیس
 os.makedirs(app.instance_path, exist_ok=True)
 
 # تنظیمات برنامه
+app.config["SECRET_KEY"] = "change-this-to-a-long-random-secret"
+
 database_path = os.path.join(app.instance_path, "konkur.db")
 
 app.config["SQLALCHEMY_DATABASE_URI"] = (
@@ -31,8 +32,6 @@ app.config["SQLALCHEMY_DATABASE_URI"] = (
 )
 
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
-
-app.config["SECRET_KEY"] = "change-this-to-a-long-random-secret"
 
 # راه‌اندازی دیتابیس
 db.init_app(app)
@@ -50,13 +49,26 @@ def home():
 @app.route("/signup", methods=["GET", "POST"])
 def signup():
     if request.method == "POST":
+
         username = request.form.get("name", "").strip()
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
         confirm_password = request.form.get("confirm_password", "")
 
         if not username or not email or not password or not confirm_password:
-            flash("لطفا همه رو پر کنید")
+            flash("لطفاً تمام فیلدها را تکمیل کنید.")
+            return redirect(url_for("signup"))
+
+        if password != confirm_password:
+            flash("رمز عبور و تکرار آن یکسان نیستند.")
+            return redirect(url_for("signup"))
+
+        if User.query.filter_by(username=username).first():
+            flash("این نام کاربری قبلاً ثبت شده است.")
+            return redirect(url_for("signup"))
+
+        if User.query.filter_by(email=email).first():
+            flash("این ایمیل قبلاً ثبت شده است.")
             return redirect(url_for("signup"))
 
         user = User(username=username, email=email)
@@ -65,10 +77,10 @@ def signup():
         db.session.add(user)
         db.session.commit()
 
-        flash("Account created successfully!")
+        flash("ثبت‌نام با موفقیت انجام شد.")
         return redirect(url_for("login"))
 
-    return render_template("signup.html")
+    return render_template("ُSignup.html")
 
 
 @app.route("/login", methods=["GET", "POST"])
@@ -94,6 +106,7 @@ def login():
 
     return render_template("Login.html")
 
+
 @app.route("/forgot-password", methods=["GET", "POST"])
 def ffp():
     if request.method == "POST":
@@ -106,7 +119,7 @@ def ffp():
 def health():
     return jsonify({
         "status": "success",
-        "message": "Konkur AI Backend is running"
+        "message": "Arsa Backend is running"
     })
 
 

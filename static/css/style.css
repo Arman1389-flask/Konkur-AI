@@ -272,6 +272,14 @@ button {
   position: relative;
   overflow: hidden;
   box-shadow: 0 12px 40px #05081744;
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease,
+    max-height 0.6s ease,
+    min-height 0.6s ease,
+    padding 0.6s ease,
+    margin 0.6s ease,
+    border-width 0.6s ease;
 }
 .welcome-banner:after {
   content: "";
@@ -282,6 +290,21 @@ button {
   border-radius: 50%;
   left: 8%;
   top: -180px;
+}
+.welcome-banner.welcome-banner-hidden {
+  opacity: 0;
+  transform: translateY(-12px);
+
+  max-height: 0;
+  min-height: 0;
+  height: 0;
+
+  padding: 0;
+  margin: 0;
+  border-width: 0;
+
+  overflow: hidden;
+  pointer-events: none;
 }
 .welcome-art {
   width: 34%;
@@ -1194,34 +1217,115 @@ button {
   font-size: 13px !important;
 }
 .typing-bubble {
-    display: flex;
-    align-items: center;
-    gap: 5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .typing-text {
-    opacity: 0.8;
+  opacity: 0.8;
 }
 
 .typing-dots {
-    animation: typing 1.2s infinite;
-    font-weight: bold;
-    letter-spacing: 3px;
+  animation: typing 1.2s infinite;
+  font-weight: bold;
+  letter-spacing: 3px;
 }
 
 @keyframes typing {
-    0%, 20% {
-        opacity: 0.2;
-    }
-    50% {
-        opacity: 1;
-    }
-    100% {
-        opacity: 0.2;
-    }
+  0%,
+  20% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.2;
+  }
 }
 
 #send-button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Allow the chat to grow with its messages */
+.workspace {
+  align-items: stretch;
+  min-height: calc(100vh - 88px);
+}
+
+.chat-column {
+  height: calc(100vh - 136px);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.info-column {
+  height: 100%;
+  min-height: calc(100vh - 136px);
+}
+
+/* Make messages scroll inside the chat panel */
+.conversation {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+}
+
+/* مشاهده بیشتر */
+
+.history-more-button {
+  width: 100%;
+  padding: 9px;
+  margin-top: 5px;
+  border: 1px solid #55479a;
+  border-radius: 8px;
+  background: transparent;
+  color: #b397ff;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.history-more-button:hover {
+  background: #242448;
+  color: #d0bdff;
+}
+
+.bubble p {
+  line-height: 2;
+  margin-bottom: 12px;
+}
+
+.bubble h1,
+.bubble h2,
+.bubble h3 {
+  margin: 18px 0 10px;
+  font-weight: 700;
+}
+
+.bubble ul,
+.bubble ol {
+  padding-right: 25px;
+  margin: 10px 0;
+  line-height: 2;
+}
+
+.bubble li {
+  margin-bottom: 5px;
+}
+
+.bubble strong {
+  font-weight: 800;
+}
+
+.bubble mjx-container[display="true"] {
+  direction: ltr;
+  margin: 18px 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
 }

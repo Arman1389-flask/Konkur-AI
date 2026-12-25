@@ -40,3 +40,31 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Python
+.venv/
+.venv*/
+__pycache__/
+*.py[cod]
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Databases
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Ollama installer and models
+application/*.exe
+*.gguf
+
+# Textbooks and generated vector data
+data/sources/
+data/vector_db/
+
+# Logs
+*.log

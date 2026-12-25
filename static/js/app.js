@@ -1,5 +1,6 @@
 let messages = [];
 let historyItems = [];
+let historyExpanded = false;
 let currentConversationId = null;
 let isSending = false;
 
@@ -8,6 +9,15 @@ let grade = "پایه یازدهم";
 let activePage = "چت با هوش مصنوعی";
 
 const $ = (id) => document.getElementById(id);
+
+function setWelcomeBannerHidden(hidden) {
+  const banner = document.querySelector(".welcome-banner");
+
+  if (!banner) return;
+
+  banner.classList.toggle("welcome-banner-hidden", hidden);
+  banner.setAttribute("aria-hidden", String(hidden));
+}
 
 // نمایش پیام‌ها
 function renderMessages() {
@@ -67,7 +77,22 @@ function renderMessages() {
 
         bubble.appendChild(dots);
       } else {
-        bubble.append(document.createTextNode(message.text));
+        const messageText = String(message.text || "");
+
+        if (role === "ai" && window.marked && window.DOMPurify) {
+          const html = window.marked.parse(messageText);
+
+          bubble.innerHTML = window.DOMPurify.sanitize(html);
+
+          // نمایش فرمول‌های ریاضی
+          if (window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise([bubble]).catch((error) => {
+              console.error("MathJax Error:", error);
+            });
+          }
+        } else {
+          bubble.textContent = messageText;
+        }
       }
 
       if (message.tip) {
@@ -165,7 +190,12 @@ function renderHistory() {
 
   list.innerHTML = "";
 
-  historyItems.slice(0, 6).forEach((item) => {
+  // Show 3 conversations initially
+  const visibleItems = historyExpanded
+    ? historyItems
+    : historyItems.slice(0, 2);
+
+  visibleItems.forEach((item) => {
     const wrapper = document.createElement("div");
     wrapper.className = "history-item";
 
@@ -189,6 +219,21 @@ function renderHistory() {
     wrapper.append(button, deleteButton);
     list.appendChild(wrapper);
   });
+
+  // Show More / Show Less button
+  if (historyItems.length > 2) {
+    const moreButton = document.createElement("button");
+
+    moreButton.className = "history-more-button";
+    moreButton.textContent = historyExpanded ? "مشاهده کمتر" : "مشاهده بیشتر";
+
+    moreButton.addEventListener("click", () => {
+      historyExpanded = !historyExpanded;
+      renderHistory();
+    });
+
+    list.appendChild(moreButton);
+  }
 }
 
 // باز کردن یک گفتگوی قبلی
@@ -209,6 +254,9 @@ async function loadConversation(id) {
       role: message.role === "assistant" ? "ai" : message.role,
       text: message.content,
     }));
+
+    // Hide the banner if this conversation already has messages
+    setWelcomeBannerHidden(messages.length > 0);
 
     showPage("چت با هوش مصنوعی");
     renderMessages();
@@ -237,6 +285,9 @@ async function deleteConversation(id) {
     if (currentConversationId === id) {
       currentConversationId = null;
       messages = [];
+
+      setWelcomeBannerHidden(false);
+
       renderMessages();
     }
 
@@ -306,6 +357,9 @@ async function sendMessage() {
       throw new Error(data.error || "خطا در دریافت پاسخ");
     }
 
+    // Hide the welcome banner after the first successful message
+    setWelcomeBannerHidden(true);
+
     currentConversationId = data.conversation_id;
 
     // حذف نشانگر انتظار
@@ -344,6 +398,9 @@ async function sendMessage() {
 function newChat() {
   messages = [];
   currentConversationId = null;
+
+  // Bring the welcome banner back
+  setWelcomeBannerHidden(false);
 
   activePage = "چت با هوش مصنوعی";
 
